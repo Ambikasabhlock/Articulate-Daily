@@ -1285,7 +1285,8 @@
     let mediaStream = null;
     let audioChunks = [];
     let recordedAudioUrl = "";
-    let lastCoachSpeech = "0";
+    let lastCoachSpeech = "";
+    let dailyOffset = 0;
 
     function uid(prefix = "id") { return `${prefix}_${Date.now()}_${Math.random().toString(16).slice(2)}`; }
     function localDateKey(date = new Date()) {
@@ -1614,7 +1615,15 @@
       return streak;
     }
     function dateHash() { const d = new Date(); return Number(`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`); }
-    function dailyEntry() {   const savedSet = new Set(profile().words.map(w => normaliseWord(w.word)));   const start = (dateHash() + dailyOffset) % wordBank.length;   for (let i = 0; i < wordBank.length; i++) {     const candidate = wordBank[(start + i) % wordBank.length];     if (!savedSet.has(normaliseWord(candidate.word))) return candidate;   }   return wordBank[start]; } { return wordBank[dateHash() % wordBank.length]; }
+    function dailyEntry() {
+      const savedSet = new Set(profile().words.map(w => normaliseWord(w.word)));
+      const start = (dateHash() + dailyOffset) % wordBank.length;
+      for (let i = 0; i < wordBank.length; i++) {
+        const candidate = wordBank[(start + i) % wordBank.length];
+        if (!savedSet.has(normaliseWord(candidate.word))) return candidate;
+      }
+      return wordBank[start];
+    }
     function phoneticFor(entry) {
       if (!entry) return "";
       if (entry.phonetic) return entry.phonetic;
@@ -2084,7 +2093,10 @@
 
     document.getElementById("wordForm").addEventListener("submit",e=>{e.preventDefault();const entry={word:wordInput.value,phonetic:phoneticInput.value,part:partInput.value,level:levelInput.value,category:categoryInput.value,difficulty:difficultyInput.value,meaning:meaningInput.value,example:exampleInput.value,source:sourceInput.value,tags:tagsInput.value,notes:notesInput.value,favourite:favouriteInput.checked};if(addWord(entry)){e.target.reset();difficultyInput.value="2";lookupStatus.textContent="";}});
     wordInput.addEventListener("input",()=>phoneticInput.value="");lookupBtn.addEventListener("click",()=>{const w=cleanDictionaryTerm(wordInput.value);if(!w)return toast("Enter a word first.");dictionaryLookup(w);});
-    const speakDaily=()=>{const w=dailyEntry();speak(`${w.word}. ${w.meaning}. ${w.example}`,.86,[{element:dailyWord,text:w.word},{element:dailyMeaning,text:w.meaning},{element:dailyExample,text:w.example}])};speakDailyBtn.addEventListener("click",speakDaily);dailySpeakerIcon.addEventListener("click",()=>{const w=dailyEntry();speak(w.word,.76,[{element:dailyWord,text:w.word}])});saveDailyBtn.addEventListener("click",()=>addWord(dailyEntry()));practiceDailyBtn.addEventListener("click",()=>{const w=dailyEntry();let saved=profile().words.find(x=>x.word===w.word);if(!saved){addWord(w,true);saved=profile().words.find(x=>x.word===w.word);}currentPracticeId=saved.id;showView("practice");refreshPractice();});
+    const speakDaily=()=>{const w=dailyEntry();speak(`${w.word}. ${w.meaning}. ${w.example}`,.86,[{element:dailyWord,text:w.word},{element:dailyMeaning,text:w.meaning},{element:dailyExample,text:w.example}])};speakDailyBtn.addEventListener("click",speakDaily);dailySpeakerIcon.addEventListener("click",()=>{const w=dailyEntry();speak(w.word,.76,[{element:dailyWord,text:w.word}])});
+    saveDailyBtn.addEventListener("click",()=>{if(addWord(dailyEntry())){dailyOffset++;renderAll();}});
+    document.getElementById("nextDailyBtn").addEventListener("click",()=>{dailyOffset++;renderAll();});
+    practiceDailyBtn.addEventListener("click",()=>{const w=dailyEntry();let saved=profile().words.find(x=>x.word===w.word);if(!saved){addWord(w,true);saved=profile().words.find(x=>x.word===w.word);}currentPracticeId=saved.id;showView("practice");refreshPractice();});
     voiceWordBtn.addEventListener("click",()=>startRecognition("wordInput",{buttonId:"voiceWordBtn",append:false,prompt:"Say the word clearly."}));voiceSentenceBtn.addEventListener("click",()=>startRecognition("exampleInput",{buttonId:"voiceSentenceBtn",prompt:"Dictate your example sentence."}));dictatePracticeBtn.addEventListener("click",()=>startRecognition("practiceSentence",{buttonId:"dictatePracticeBtn",append:false,prompt:"Say your complete sentence."}));dictateImproveBtn.addEventListener("click",()=>startRecognition("improveSentenceInput",{buttonId:"dictateImproveBtn",append:false,prompt:"Dictate the sentence you want to improve."}));
     speakPracticeWordBtn.addEventListener("click",()=>{const w=currentPracticeEntry();speak(w?.word,.76,[{element:practiceWord,text:w?.word}])});speakPracticeSentenceBtn.addEventListener("click",()=>{const s=practiceSentence.value.trim();if(!s)return toast("Write or dictate a sentence first.");speak(s,.86);});speakQuizWordBtn.addEventListener("click",()=>currentQuiz&&speak(currentQuiz.correct.word,.76,[{element:quizWord,text:currentQuiz.correct.word}]));newOfficePromptBtn.addEventListener("click",()=>officePrompt.textContent=`“${officePrompts[Math.floor(Math.random()*officePrompts.length)]}”`);
     checkSentenceBtn.addEventListener("click",checkSentence);nextPracticeBtn.addEventListener("click",()=>{currentPracticeId=null;practiceIndex=(practiceIndex+1)%Math.max(1,getPracticePool().length);practiceSentence.value="";sentenceFeedback.classList.remove("show");refreshPractice();});improveSentenceBtn.addEventListener("click",improveSentence);nextQuizBtn.addEventListener("click",newQuiz);quizMode.addEventListener("change",newQuiz);
