@@ -10,20 +10,24 @@
   <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
   <style>
     :root {
-      --bg: #f3f7f6;
+      --bg: #f5f7f6;
       --surface: #ffffff;
-      --surface-2: #eaf3f1;
-      --text: #15312d;
-      --muted: #627671;
-      --line: #d8e5e2;
-      --primary: #0f766e;
-      --primary-dark: #0b5e58;
-      --accent: #f0a83b;
+      --surface-2: #eef4f2;
+      --surface-3: #f8faf9;
+      --text: #17312d;
+      --muted: #687c77;
+      --line: #dbe6e3;
+      --primary: #0c756b;
+      --primary-dark: #075a52;
+      --primary-soft: #dff1ee;
+      --accent: #d99a37;
       --danger: #b42318;
-      --success: #1f7a4d;
-      --shadow: 0 14px 35px rgba(15, 70, 64, 0.10);
-      --radius: 22px;
-      --radius-sm: 14px;
+      --success: #19734a;
+      --warning: #8a5b13;
+      --shadow: 0 12px 34px rgba(24, 70, 63, 0.075);
+      --shadow-hover: 0 18px 42px rgba(24, 70, 63, 0.12);
+      --radius: 20px;
+      --radius-sm: 13px;
     }
 
     * { box-sizing: border-box; }
@@ -55,7 +59,7 @@
       top: 0;
       height: 100vh;
       padding: 26px 18px;
-      background: rgba(255,255,255,.86);
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
       backdrop-filter: blur(18px);
       border-right: 1px solid var(--line);
       display: flex;
@@ -172,23 +176,39 @@
     .dashboard-grid { grid-template-columns: 1.25fr .75fr; }
 
     .card {
-      background: rgba(255,255,255,.92);
-      border: 1px solid rgba(216,229,226,.95);
+      background: var(--surface);
+      border: 1px solid var(--line);
       border-radius: var(--radius);
       padding: 22px;
       box-shadow: var(--shadow);
+      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
     }
+    .card:hover { box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--primary) 20%, var(--line)); }
     .card h3 { margin: 0 0 7px; font-size: 18px; }
     .card-sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .card-header { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:16px; }
+    .card-header h3 { margin:0 0 5px; }
+    .card-header p { margin:0; }
+    .section-kicker { color:var(--primary); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
+    .soft-panel { background:var(--surface-3); border:1px solid var(--line); border-radius:16px; padding:16px; }
+
+    .icon-button {
+      border:1px solid var(--line); background:var(--surface); color:var(--primary-dark);
+      width:40px; height:40px; border-radius:12px; display:inline-grid; place-items:center;
+      flex:0 0 auto; font-size:17px;
+    }
+    .icon-button:hover { background:var(--primary-soft); border-color:color-mix(in srgb, var(--primary) 40%, var(--line)); }
 
     .hero-card {
       position: relative;
       overflow: hidden;
       min-height: 320px;
-      color: white;
       background:
-        linear-gradient(130deg, rgba(5,67,62,.98), rgba(15,118,110,.94)),
-        var(--primary);
+        radial-gradient(circle at 88% 10%, rgba(240,168,59,.13), transparent 28%),
+        linear-gradient(145deg, #e7f1ef 0%, #f5f8f7 62%, #eef5f3 100%);
+      color: var(--text);
+      border-color: #bfd8d3;
+      box-shadow: 0 16px 38px rgba(15, 70, 64, .12);
     }
     .hero-card::after {
       content: "";
@@ -198,8 +218,8 @@
       border-radius: 50%;
       right: -70px;
       top: -85px;
-      background: rgba(255,255,255,.11);
-      box-shadow: -65px 205px 0 rgba(255,255,255,.06);
+      background: rgba(15,118,110,.055);
+      box-shadow: -65px 205px 0 rgba(240,168,59,.055);
     }
     .hero-card > * { position: relative; z-index: 1; }
     .eyebrow {
@@ -208,28 +228,56 @@
       gap: 7px;
       padding: 7px 10px;
       border-radius: 999px;
-      background: rgba(255,255,255,.13);
+      background: #d7e9e5;
+      color: var(--primary-dark);
+      border: 1px solid #bdd8d3;
       font-size: 12px;
       font-weight: 700;
       letter-spacing: .05em;
       text-transform: uppercase;
     }
-    .daily-word-line { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 20px 0 6px; }
+    .daily-word-line {
+      width: 100%;
+      display: grid;
+      grid-template-columns: auto minmax(0,1fr) auto;
+      align-items: center;
+      gap: 16px;
+      margin: 20px 0 6px;
+    }
     .daily-word {
       font-family: "Playfair Display", Georgia, serif;
       font-size: clamp(40px, 6vw, 66px);
       margin: 0;
       line-height: 1;
+      color: #173b36;
     }
-    .phonetic { color: #caece8; font-size: 16px; }
-    .daily-meaning { max-width: 660px; font-size: 18px; line-height: 1.6; margin: 18px 0; }
+    .daily-word-line .phonetic { align-self: end; padding-bottom: 6px; color: #4f716b; font-size: 16px; }
+    .daily-meaning { max-width: 660px; font-size: 18px; line-height: 1.6; margin: 18px 0; color: #294b45; }
     .daily-example {
       border-left: 3px solid var(--accent);
       padding-left: 14px;
-      color: #e9fbf8;
+      color: #476963;
       font-style: italic;
       max-width: 660px;
     }
+    .daily-tip {
+      margin: 12px 0 0;
+      max-width: 660px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #355650;
+      background: rgba(255,255,255,.65);
+      border: 1px solid #cfe2de;
+      border-radius: 12px;
+      padding: 9px 12px;
+    }
+    .daily-speaker {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border-color: #b9d5d0;
+      box-shadow: 0 7px 18px rgba(15,118,110,.10);
+    }
+    .daily-speaker:hover { background: #dcece8; border-color: var(--primary); }
 
     .button-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 19px; }
     .btn {
@@ -247,17 +295,18 @@
     .btn-primary:hover { background: var(--primary-dark); }
     .btn-light { background: white; color: var(--primary-dark); }
     .btn-soft { background: var(--surface-2); color: var(--primary-dark); }
-    .btn-outline { background: transparent; color: inherit; border: 1px solid currentColor; }
+    .btn-outline {
+      background: rgba(255,255,255,.42);
+      color: var(--primary-dark);
+      border: 1px solid #91bdb5;
+    }
+    .btn-outline:hover { background: #dcece8; }
     .btn-danger { background: #fff0ee; color: var(--danger); }
     .btn-small { min-height: 36px; padding: 8px 11px; font-size: 13px; }
     .btn:disabled { opacity: .55; cursor: not-allowed; }
 
     .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    .stat {
-      border-radius: 16px;
-      background: var(--surface-2);
-      padding: 17px;
-    }
+    .stat { border-radius: 16px; background: var(--surface-2); padding: 17px; }
     .stat strong { display: block; font-size: 28px; }
     .stat span { color: var(--muted); font-size: 13px; }
 
@@ -296,12 +345,7 @@
     textarea { min-height: 110px; resize: vertical; }
 
     .lookup-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
-    .status {
-      margin-top: 12px;
-      min-height: 22px;
-      color: var(--muted);
-      font-size: 13px;
-    }
+    .status { margin-top: 12px; min-height: 22px; color: var(--muted); font-size: 13px; }
     .status.error { color: var(--danger); }
     .status.success { color: var(--success); }
 
@@ -318,6 +362,16 @@
     .drop-icon { font-size: 42px; }
     .file-note { color: var(--muted); font-size: 13px; margin: 10px auto 0; max-width: 650px; }
 
+    .material-upload { display:grid; gap:22px; }
+    .upload-intro { max-width:720px; }
+    .upload-intro h3 { margin:6px 0 8px; }
+    .upload-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .upload-step { padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); display:grid; gap:4px; }
+    .upload-step-icon { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--primary); color:#fff; font-weight:800; }
+    .upload-step small, .upload-privacy { color:var(--muted); }
+    .drop-zone.upload-zone { margin:0; padding:28px 18px; border-style:solid; background:linear-gradient(135deg,var(--surface-2),var(--surface)); }
+    .upload-privacy { max-width:590px; margin:8px auto 0; font-size:13px; }
+
     .extract-result { margin-top: 18px; display: none; }
     .extract-result.show { display: block; }
     .word-chips { display: grid; gap: 18px; max-height: 620px; overflow: auto; padding: 4px; }
@@ -329,33 +383,29 @@
     .extract-word.selected { border-color:var(--primary); box-shadow:0 0 0 2px rgba(12,117,107,.12); background:#f1faf8; }
     .extract-word-top { display:flex; justify-content:space-between; gap:8px; align-items:center; }
     .extract-word strong { font-size:16px; }
-    .extract-label { border-radius:999px; padding:3px 8px; background:var(--soft); color:var(--primary); font-size:11px; font-weight:800; }
+    .extract-label { border-radius:999px; padding:3px 8px; background:var(--primary-soft); color:var(--primary); font-size:11px; font-weight:800; }
     .extract-word p { margin:7px 0 0; font-size:13px; line-height:1.45; }
     .extract-examples { color:var(--muted); }
-    .chip {
-      border: 1px solid var(--line);
-      background: white;
-      color: var(--text);
-      padding: 8px 10px;
-      border-radius: 999px;
-      font-weight: 600;
-      font-size: 13px;
-    }
-    .chip.selected { background: var(--primary); color: white; border-color: var(--primary); }
 
     .word-list { display: grid; gap: 12px; }
     .word-card {
       border: 1px solid var(--line);
       border-radius: 16px;
-      padding: 16px;
-      background: white;
+      padding: 18px;
+      background: var(--surface);
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: 14px;
       align-items: start;
     }
+    .word-main { min-width:0; }
+    .word-top-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:start; }
+    .word-title-group { min-width:0; }
     .word-card h4 { margin: 0; font-family: "Playfair Display", Georgia, serif; font-size: 22px; }
-    .word-heading-line, .practice-word-line { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .word-heading-line { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+    .practice-word-line { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px; width:100%; }
+    .practice-word-line .inline-phonetic { justify-self:start; }
+    .practice-word-line .pronounce-btn { justify-self:end; }
     .inline-phonetic { color: var(--muted); font-size: 14px; font-weight: 600; }
     .pronounce-btn {
       width: 34px;
@@ -368,12 +418,93 @@
       display: inline-grid;
       place-items: center;
       line-height: 1;
+      margin-left: auto;
     }
     .pronounce-btn:hover { background: white; border-color: #9fc6c1; }
     .word-meta { color: var(--primary); font-size: 12px; font-weight: 700; margin: 4px 0 8px; }
     .word-meaning { margin: 0 0 8px; color: #354c47; }
     .word-example { margin: 0; color: var(--muted); font-style: italic; }
     .word-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+    .word-icon-actions { display:flex; align-items:center; gap:7px; justify-content:flex-end; }
+    .favourite-active { color:#b86b00; background:#fff4dc; }
+    .word-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
+    .detail-box { padding:11px; background:var(--surface-3); border:1px solid var(--line); border-radius:12px; }
+    .detail-box strong { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:5px; }
+    .due-text { font-size:12px; color:var(--muted); margin-top:9px; }
+
+    .pronunciation-motion { display:inline-flex; flex-wrap:wrap; gap:.18em; align-items:baseline; }
+    .pronunciation-motion .spoken-word { display:inline-block; opacity:.48; transition:opacity .18s ease,color .18s ease,transform .18s ease; }
+    .pronunciation-motion .spoken-word.active { opacity:1; color:var(--primary); transform:translateY(-.08em); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:.16em; }
+    @media (prefers-reduced-motion: reduce) { .pronunciation-motion .spoken-word { transition:none; } .pronunciation-motion .spoken-word.active { transform:none; } }
+
+    .plan-list { display:grid; gap:10px; }
+    .plan-item { display:grid; grid-template-columns:42px minmax(0,1fr) auto; align-items:center; gap:12px; padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--surface-3); }
+    .plan-icon { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--primary-soft); color:var(--primary-dark); font-weight:800; }
+    .plan-copy strong { display:block; }
+    .plan-copy small { color:var(--muted); }
+    .plan-count { font-size:13px; font-weight:800; color:var(--primary-dark); background:var(--surface); border:1px solid var(--line); padding:6px 9px; border-radius:999px; white-space:nowrap; }
+    .plan-item.complete .plan-icon { background:#e8f7ee; color:var(--success); }
+    .plan-item.complete .plan-count { color:var(--success); }
+
+    .insight-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+    .insight-tile { padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--surface-3); }
+    .insight-tile strong { display:block; font-size:25px; margin:4px 0; }
+    .insight-tile span { color:var(--muted); font-size:12px; }
+    .weekly-bars { display:grid; grid-template-columns:repeat(7,1fr); gap:9px; align-items:end; min-height:150px; padding-top:10px; }
+    .bar-day { display:grid; gap:7px; align-items:end; text-align:center; height:140px; }
+    .bar-track { height:108px; border-radius:9px; background:var(--surface-2); display:flex; align-items:flex-end; overflow:hidden; }
+    .bar-fill { width:100%; min-height:4px; background:linear-gradient(180deg,#3ab8a8,var(--primary)); border-radius:9px 9px 0 0; }
+    .bar-day small { color:var(--muted); font-size:11px; }
+    .category-list { display:grid; gap:11px; }
+    .category-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; }
+    .category-row small { color:var(--muted); }
+    .mini-track { height:7px; background:var(--surface-2); border-radius:999px; overflow:hidden; margin-top:5px; }
+    .mini-fill { height:100%; background:var(--primary); border-radius:inherit; }
+    .badge-card { display:flex; align-items:center; gap:14px; background:linear-gradient(135deg,var(--surface),var(--primary-soft)); }
+    .badge-mark { width:58px; height:58px; border-radius:18px; display:grid; place-items:center; background:var(--primary); color:white; font-size:27px; box-shadow:0 10px 25px rgba(12,117,107,.2); }
+
+    .check-row { display:flex; align-items:center; gap:9px; padding:10px 0; }
+    .check-row input { width:auto; }
+    .status-pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:5px 9px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; background:var(--surface-2); color:var(--muted); }
+    .status-pill.new { color:#275d8b; background:#eaf4ff; }
+    .status-pill.learning { color:#8a5b13; background:#fff6df; }
+    .status-pill.familiar { color:#5e4b9b; background:#f1edff; }
+    .status-pill.mastered { color:var(--success); background:#e8f7ee; }
+
+    .review-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+    .review-btn { border:1px solid var(--line); background:var(--surface); color:var(--text); padding:9px 12px; border-radius:11px; font-weight:700; }
+    .review-btn:hover { border-color:var(--primary); background:var(--primary-soft); }
+    .review-btn.again { color:var(--danger); }
+    .review-btn.easy { color:var(--success); }
+    .learning-panel { display:grid; gap:12px; }
+    .learning-block { padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface-3); }
+    .learning-block h4 { margin:0 0 8px; font-size:14px; }
+    .tag-list { display:flex; flex-wrap:wrap; gap:7px; }
+    .tag-token { border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 9px; font-size:12px; }
+    .distinction { color:var(--muted); line-height:1.55; font-size:13px; }
+    .result-grid { display:grid; gap:10px; margin-top:14px; }
+    .result-option { padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface-3); }
+    .result-option header { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:7px; }
+    .result-option strong { color:var(--primary-dark); }
+
+    .pronunciation-console { display:grid; gap:12px; }
+    .pronunciation-target { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px; border-radius:16px; background:var(--surface-3); border:1px solid var(--line); }
+    .pronunciation-target strong { font-family:"Playfair Display",Georgia,serif; font-size:28px; }
+    .score-meter { height:10px; background:var(--surface-2); border-radius:999px; overflow:hidden; }
+    .score-fill { height:100%; width:0; background:linear-gradient(90deg,var(--danger),var(--accent),var(--success)); transition:width .3s ease; }
+
+    .coach-hero { background:linear-gradient(135deg,#063f3a,#0c756b 62%,#15978a); color:white; overflow:hidden; position:relative; }
+    .coach-hero::after { content:""; position:absolute; width:300px; height:300px; border-radius:50%; right:-110px; top:-140px; background:rgba(255,255,255,.09); }
+    .coach-hero > * { position:relative; z-index:1; }
+    .coach-hero .card-sub, .coach-hero label { color:#d8f0ec; }
+    .coach-hero textarea, .coach-hero select { background:rgba(255,255,255,.96); color:#17312d; }
+    .coach-reply { min-height:180px; white-space:pre-wrap; line-height:1.65; }
+    .coach-placeholder { color:var(--muted); }
+    .conversation-list { display:grid; gap:10px; max-height:360px; overflow:auto; }
+    .conversation-item { padding:13px; border:1px solid var(--line); border-radius:14px; background:var(--surface-3); }
+    .conversation-item .question { font-weight:700; margin-bottom:7px; }
+    .conversation-item .answer { color:var(--muted); font-size:13px; }
+    .notice { border-left:3px solid var(--accent); background:#fff8e9; color:#674817; padding:12px 14px; border-radius:0 12px 12px 0; font-size:13px; }
 
     .toolbar {
       display: flex;
@@ -419,6 +550,10 @@
       border-radius: 14px;
     }
 
+    .settings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:18px; }
+    .target-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .target-grid input { min-width:0; }
+
     .empty {
       text-align: center;
       padding: 36px 20px;
@@ -452,83 +587,6 @@
     .divider { border: 0; border-top: 1px solid var(--line); margin: 20px 0; }
     code { background: var(--surface-2); padding: 2px 5px; border-radius: 5px; }
 
-    @media (max-width: 960px) {
-      .app-shell { grid-template-columns: 1fr; }
-      .sidebar { display: none; }
-      .main { padding: 22px 18px 100px; }
-      .mobile-nav {
-        display: grid;
-        grid-template-columns: repeat(6, 1fr);
-        position: fixed;
-        left: 10px;
-        right: 10px;
-        bottom: 10px;
-        z-index: 80;
-        background: rgba(255,255,255,.94);
-        backdrop-filter: blur(18px);
-        border: 1px solid var(--line);
-        border-radius: 19px;
-        box-shadow: var(--shadow);
-        padding: 7px;
-      }
-      .mobile-nav button {
-        border: 0;
-        background: transparent;
-        border-radius: 12px;
-        color: var(--muted);
-        padding: 8px 2px;
-        display: grid;
-        gap: 3px;
-        place-items: center;
-        font-size: 10px;
-      }
-      .mobile-nav button span:first-child { font-size: 18px; }
-      .mobile-nav button.active { color: white; background: var(--primary); }
-      .dashboard-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
-      .topbar { align-items: flex-start; }
-      .top-actions { flex-direction: column; align-items: flex-end; }
-    }
-
-    @media (max-width: 620px) {
-      .topbar h2 { font-size: 30px; }
-      .topbar p { font-size: 13px; }
-      .streak-pill { padding: 8px 10px; font-size: 12px; }
-      .card { padding: 17px; border-radius: 18px; }
-      .form-grid { grid-template-columns: 1fr; }
-      .field.full { grid-column: auto; }
-      .lookup-row { grid-template-columns: 1fr; }
-      .word-card { grid-template-columns: 1fr; }
-      .word-actions { justify-content: flex-start; }
-      .daily-word { font-size: 42px; }
-      .daily-meaning { font-size: 16px; }
-      .mobile-nav { grid-template-columns: repeat(6, 1fr); left: 6px; right: 6px; bottom: 6px; }
-      .mobile-nav button { font-size: 9px; }
-      .toast { left: 14px; right: 14px; bottom: 92px; }
-    }
-
-
-    /* Articulate Daily 2.0: refined visual system */
-    :root {
-      --bg: #f5f7f6;
-      --surface: #ffffff;
-      --surface-2: #eef4f2;
-      --surface-3: #f8faf9;
-      --text: #17312d;
-      --muted: #687c77;
-      --line: #dbe6e3;
-      --primary: #0c756b;
-      --primary-dark: #075a52;
-      --primary-soft: #dff1ee;
-      --accent: #d99a37;
-      --danger: #b42318;
-      --success: #19734a;
-      --warning: #8a5b13;
-      --shadow: 0 12px 34px rgba(24, 70, 63, 0.075);
-      --shadow-hover: 0 18px 42px rgba(24, 70, 63, 0.12);
-      --radius: 20px;
-      --radius-sm: 13px;
-    }
-
     body[data-theme="dark"] {
       --bg: #101817;
       --surface: #172220;
@@ -548,185 +606,16 @@
       --shadow-hover: 0 18px 42px rgba(0,0,0,.3);
       background: radial-gradient(circle at 10% 0%, rgba(58,184,168,.10), transparent 32%), var(--bg);
     }
-
     body[data-font-size="large"] { font-size: 17px; }
     body[data-font-size="large"] .small,
     body[data-font-size="large"] .card-sub,
     body[data-font-size="large"] label { font-size: 14px; }
-
-    .sidebar { background: color-mix(in srgb, var(--surface) 90%, transparent); }
-    .card {
-      background: var(--surface);
-      border-color: var(--line);
-      box-shadow: var(--shadow);
-      transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-    }
-    .card:hover { box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--primary) 20%, var(--line)); }
-    .card-header { display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:16px; }
-    .card-header h3 { margin:0 0 5px; }
-    .card-header p { margin:0; }
-    .section-kicker { color:var(--primary); font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; }
-    .soft-panel { background:var(--surface-3); border:1px solid var(--line); border-radius:16px; padding:16px; }
-    .icon-button {
-      border:1px solid var(--line); background:var(--surface); color:var(--primary-dark);
-      width:40px; height:40px; border-radius:12px; display:inline-grid; place-items:center;
-      flex:0 0 auto; font-size:17px;
-    }
-    .icon-button:hover { background:var(--primary-soft); border-color:color-mix(in srgb, var(--primary) 40%, var(--line)); }
-    .daily-word-line { width:100%; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:16px; }
-    .daily-word-line .phonetic { align-self:end; padding-bottom:6px; }
-    .daily-speaker { border-color:rgba(255,255,255,.35); background:rgba(255,255,255,.12); color:white; }
-    .daily-speaker:hover { background:rgba(255,255,255,.22); }
-    .practice-word-line { display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px; width:100%; }
-    .practice-word-line .inline-phonetic { justify-self:start; }
-    .practice-word-line .pronounce-btn { justify-self:end; }
-    .pronounce-btn { margin-left:auto; }
-
-    .plan-list { display:grid; gap:10px; }
-    .plan-item { display:grid; grid-template-columns:42px minmax(0,1fr) auto; align-items:center; gap:12px; padding:12px; border:1px solid var(--line); border-radius:14px; background:var(--surface-3); }
-    .plan-icon { width:40px; height:40px; border-radius:12px; display:grid; place-items:center; background:var(--primary-soft); color:var(--primary-dark); font-weight:800; }
-    .plan-copy strong { display:block; }
-    .plan-copy small { color:var(--muted); }
-    .plan-count { font-size:13px; font-weight:800; color:var(--primary-dark); background:var(--surface); border:1px solid var(--line); padding:6px 9px; border-radius:999px; white-space:nowrap; }
-    .plan-item.complete .plan-icon { background:#e8f7ee; color:var(--success); }
-    .plan-item.complete .plan-count { color:var(--success); }
-
-    .insight-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-    .insight-tile { padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--surface-3); }
-    .insight-tile strong { display:block; font-size:25px; margin:4px 0; }
-    .insight-tile span { color:var(--muted); font-size:12px; }
-    .weekly-bars { display:grid; grid-template-columns:repeat(7,1fr); gap:9px; align-items:end; min-height:150px; padding-top:10px; }
-    .bar-day { display:grid; gap:7px; align-items:end; text-align:center; height:140px; }
-    .bar-track { height:108px; border-radius:9px; background:var(--surface-2); display:flex; align-items:flex-end; overflow:hidden; }
-    .bar-fill { width:100%; min-height:4px; background:linear-gradient(180deg,#3ab8a8,var(--primary)); border-radius:9px 9px 0 0; }
-    .bar-day small { color:var(--muted); font-size:11px; }
-    .category-list { display:grid; gap:11px; }
-    .category-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:10px; align-items:center; }
-    .category-row small { color:var(--muted); }
-    .mini-track { height:7px; background:var(--surface-2); border-radius:999px; overflow:hidden; margin-top:5px; }
-    .mini-fill { height:100%; background:var(--primary); border-radius:inherit; }
-    .badge-card { display:flex; align-items:center; gap:14px; background:linear-gradient(135deg,var(--surface),var(--primary-soft)); }
-    .badge-mark { width:58px; height:58px; border-radius:18px; display:grid; place-items:center; background:var(--primary); color:white; font-size:27px; box-shadow:0 10px 25px rgba(12,117,107,.2); }
-
-    .check-row { display:flex; align-items:center; gap:9px; padding:10px 0; }
-    .check-row input { width:auto; }
-    .status-pill { display:inline-flex; align-items:center; gap:6px; border-radius:999px; padding:5px 9px; font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.04em; background:var(--surface-2); color:var(--muted); }
-    .status-pill.new { color:#275d8b; background:#eaf4ff; }
-    .status-pill.learning { color:#8a5b13; background:#fff6df; }
-    .status-pill.familiar { color:#5e4b9b; background:#f1edff; }
-    .status-pill.mastered { color:var(--success); background:#e8f7ee; }
     body[data-theme="dark"] .status-pill.new { background:#1c3549; color:#a8d5ff; }
     body[data-theme="dark"] .status-pill.learning { background:#3d321d; color:#f1ce83; }
     body[data-theme="dark"] .status-pill.familiar { background:#332c4d; color:#cfc3ff; }
     body[data-theme="dark"] .status-pill.mastered { background:#1f3d2f; color:#91e0b3; }
-
-    .review-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
-    .review-btn { border:1px solid var(--line); background:var(--surface); color:var(--text); padding:9px 12px; border-radius:11px; font-weight:700; }
-    .review-btn:hover { border-color:var(--primary); background:var(--primary-soft); }
-    .review-btn.again { color:var(--danger); }
-    .review-btn.easy { color:var(--success); }
-    .learning-panel { display:grid; gap:12px; }
-    .learning-block { padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface-3); }
-    .learning-block h4 { margin:0 0 8px; font-size:14px; }
-    .tag-list { display:flex; flex-wrap:wrap; gap:7px; }
-    .tag-token { border:1px solid var(--line); background:var(--surface); border-radius:999px; padding:6px 9px; font-size:12px; }
-    .distinction { color:var(--muted); line-height:1.55; font-size:13px; }
-    .result-grid { display:grid; gap:10px; margin-top:14px; }
-    .result-option { padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface-3); }
-    .result-option header { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:7px; }
-    .result-option strong { color:var(--primary-dark); }
-
-    .pronunciation-console { display:grid; gap:12px; }
-    .pronunciation-target { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:16px; border-radius:16px; background:var(--surface-3); border:1px solid var(--line); }
-    .pronunciation-target strong { font-family:"Playfair Display",Georgia,serif; font-size:28px; }
-    .score-meter { height:10px; background:var(--surface-2); border-radius:999px; overflow:hidden; }
-    .score-fill { height:100%; width:0; background:linear-gradient(90deg,var(--danger),var(--accent),var(--success)); transition:width .3s ease; }
-
-    .coach-hero { background:linear-gradient(135deg,#063f3a,#0c756b 62%,#15978a); color:white; overflow:hidden; position:relative; }
-    .coach-hero::after { content:""; position:absolute; width:300px; height:300px; border-radius:50%; right:-110px; top:-140px; background:rgba(255,255,255,.09); }
-    .coach-hero > * { position:relative; z-index:1; }
-    .coach-hero .card-sub, .coach-hero label { color:#d8f0ec; }
-    .coach-hero textarea, .coach-hero select { background:rgba(255,255,255,.96); color:#17312d; }
-    .coach-reply { min-height:180px; white-space:pre-wrap; line-height:1.65; }
-    .coach-placeholder { color:var(--muted); }
-    .conversation-list { display:grid; gap:10px; max-height:360px; overflow:auto; }
-    .conversation-item { padding:13px; border:1px solid var(--line); border-radius:14px; background:var(--surface-3); }
-    .conversation-item .question { font-weight:700; margin-bottom:7px; }
-    .conversation-item .answer { color:var(--muted); font-size:13px; }
-    .notice { border-left:3px solid var(--accent); background:#fff8e9; color:#674817; padding:12px 14px; border-radius:0 12px 12px 0; font-size:13px; }
     body[data-theme="dark"] .notice { background:#362c1b; color:#f1d7a7; }
-
-    .word-card { background:var(--surface); padding:18px; }
-    .word-main { min-width:0; }
-    .word-top-row { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:14px; align-items:start; }
-    .word-title-group { min-width:0; }
-    .word-title-group .word-heading-line { gap:9px; }
-    .pronunciation-motion { display:inline-flex; flex-wrap:wrap; gap:.18em; align-items:baseline; }
-    .pronunciation-motion .spoken-word { display:inline-block; opacity:.48; transition:opacity .18s ease,color .18s ease,transform .18s ease; }
-    .pronunciation-motion .spoken-word.active { opacity:1; color:var(--primary); transform:translateY(-.08em); text-decoration:underline; text-decoration-color:var(--accent); text-underline-offset:.16em; }
-    @media (prefers-reduced-motion: reduce) { .pronunciation-motion .spoken-word { transition:none; } .pronunciation-motion .spoken-word.active { transform:none; } }
-    .word-icon-actions { display:flex; align-items:center; gap:7px; justify-content:flex-end; }
-    .favourite-active { color:#b86b00; background:#fff4dc; }
     body[data-theme="dark"] .favourite-active { background:#46351c; color:#ffd17e; }
-    .word-details { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
-    .detail-box { padding:11px; background:var(--surface-3); border:1px solid var(--line); border-radius:12px; }
-    .detail-box strong { display:block; font-size:11px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin-bottom:5px; }
-    .due-text { font-size:12px; color:var(--muted); margin-top:9px; }
-
-    .material-upload { display:grid; gap:22px; }
-    .upload-intro { max-width:720px; }
-    .upload-intro h3 { margin:6px 0 8px; }
-    .upload-steps { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
-    .upload-step { padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface-2); display:grid; gap:4px; }
-    .upload-step-icon { width:28px; height:28px; border-radius:50%; display:grid; place-items:center; background:var(--primary); color:#fff; font-weight:800; }
-    .upload-step small, .upload-privacy { color:var(--muted); }
-    .drop-zone.upload-zone { margin:0; padding:28px 18px; border-style:solid; background:linear-gradient(135deg,var(--surface-2),var(--surface)); }
-    .upload-privacy { max-width:590px; margin:8px auto 0; font-size:13px; }
-    @media (max-width:700px) { .upload-steps { grid-template-columns:1fr; } }
-
-    .settings-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; margin-top:18px; }
-    .target-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-    .target-grid input { min-width:0; }
-
-    /* Word-of-the-day card: high-contrast light theme */
-    .card.hero-card {
-      background:
-        radial-gradient(circle at 88% 10%, rgba(240,168,59,.13), transparent 28%),
-        linear-gradient(145deg, #e7f1ef 0%, #f5f8f7 62%, #eef5f3 100%);
-      color: var(--text);
-      border-color: #bfd8d3;
-      box-shadow: 0 16px 38px rgba(15, 70, 64, .12);
-    }
-    .card.hero-card::after {
-      background: rgba(15,118,110,.055);
-      box-shadow: -65px 205px 0 rgba(240,168,59,.055);
-    }
-    .card.hero-card .eyebrow {
-      background: #d7e9e5;
-      color: var(--primary-dark);
-      border: 1px solid #bdd8d3;
-    }
-    .card.hero-card .daily-word { color: #173b36; }
-    .card.hero-card .phonetic { color: #4f716b; }
-    .card.hero-card .daily-meaning { color: #294b45; }
-    .card.hero-card .daily-example { color: #476963; }
-    .card.hero-card .daily-speaker {
-      background: #ffffff;
-      color: var(--primary-dark);
-      border-color: #b9d5d0;
-      box-shadow: 0 7px 18px rgba(15,118,110,.10);
-    }
-    .card.hero-card .daily-speaker:hover {
-      background: #dcece8;
-      border-color: var(--primary);
-    }
-    .card.hero-card .btn-outline {
-      color: var(--primary-dark);
-      border-color: #91bdb5;
-      background: rgba(255,255,255,.42);
-    }
-    .card.hero-card .btn-outline:hover { background: #dcece8; }
-
     body[data-theme="dark"] .card.hero-card {
       background: linear-gradient(145deg, #18302c 0%, #1b3934 100%);
       color: #ecf6f3;
@@ -736,6 +625,11 @@
     body[data-theme="dark"] .card.hero-card .phonetic,
     body[data-theme="dark"] .card.hero-card .daily-meaning,
     body[data-theme="dark"] .card.hero-card .daily-example { color: #c6ddd8; }
+    body[data-theme="dark"] .card.hero-card .daily-tip {
+      background: rgba(255,255,255,.06);
+      border-color: #39635c;
+      color: #d8efe9;
+    }
     body[data-theme="dark"] .card.hero-card .eyebrow {
       background: #244943;
       color: #9ee4da;
@@ -751,13 +645,12 @@
       border-color: #5d857e;
       background: rgba(255,255,255,.04);
     }
-
     body[data-theme="dark"] input,
     body[data-theme="dark"] textarea,
     body[data-theme="dark"] select,
     body[data-theme="dark"] .quick-item,
     body[data-theme="dark"] .quiz-option,
-    body[data-theme="dark"] .chip,
+    body[data-theme="dark"] .extract-word,
     body[data-theme="dark"] .profile-row { background:var(--surface-3); color:var(--text); }
     body[data-theme="dark"] .mobile-nav { background:rgba(23,34,32,.95); }
     body[data-theme="dark"] .btn-light { color:#075a52; }
@@ -766,12 +659,61 @@
       .insight-grid { grid-template-columns:1fr; }
     }
     @media (max-width: 960px) {
-      .mobile-nav { display:flex; overflow-x:auto; grid-template-columns:none; gap:4px; scrollbar-width:none; }
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .main { padding: 22px 18px 100px; }
+      .mobile-nav {
+        display: flex;
+        overflow-x: auto;
+        gap: 4px;
+        scrollbar-width: none;
+        position: fixed;
+        left: 10px;
+        right: 10px;
+        bottom: 10px;
+        z-index: 80;
+        background: rgba(255,255,255,.94);
+        backdrop-filter: blur(18px);
+        border: 1px solid var(--line);
+        border-radius: 19px;
+        box-shadow: var(--shadow);
+        padding: 7px;
+      }
       .mobile-nav::-webkit-scrollbar { display:none; }
-      .mobile-nav button { min-width:68px; flex:1 0 68px; }
-      .settings-grid { grid-template-columns:1fr; }
+      .mobile-nav button {
+        border: 0;
+        background: transparent;
+        border-radius: 12px;
+        color: var(--muted);
+        padding: 8px 2px;
+        display: grid;
+        gap: 3px;
+        place-items: center;
+        font-size: 10px;
+        min-width: 68px;
+        flex: 1 0 68px;
+      }
+      .mobile-nav button span:first-child { font-size: 18px; }
+      .mobile-nav button.active { color: white; background: var(--primary); }
+      .dashboard-grid, .grid-2, .grid-3, .settings-grid { grid-template-columns: 1fr; }
+      .topbar { align-items: flex-start; }
+      .top-actions { flex-direction: column; align-items: flex-end; }
+    }
+    @media (max-width: 700px) {
+      .upload-steps { grid-template-columns: 1fr; }
     }
     @media (max-width: 620px) {
+      .topbar h2 { font-size: 30px; }
+      .topbar p { font-size: 13px; }
+      .streak-pill { padding: 8px 10px; font-size: 12px; }
+      .card { padding: 17px; border-radius: 18px; }
+      .form-grid, .word-details, .target-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+      .lookup-row { grid-template-columns: 1fr; }
+      .word-card { grid-template-columns: 1fr; }
+      .word-actions { justify-content: flex-start; }
+      .daily-word { font-size: 42px; }
+      .daily-meaning { font-size: 16px; }
       .daily-word-line { grid-template-columns:minmax(0,1fr) auto; }
       .daily-word-line .daily-word { grid-column:1; }
       .daily-word-line .daily-speaker { grid-column:2; grid-row:1; }
@@ -782,13 +724,11 @@
       .practice-word-line .inline-phonetic { grid-column:1 / -1; }
       .plan-item { grid-template-columns:38px minmax(0,1fr); }
       .plan-count { grid-column:2; justify-self:start; }
-      .word-card { grid-template-columns:1fr; }
-      .word-actions { justify-content:flex-start; }
-      .word-details { grid-template-columns:1fr; }
-      .target-grid { grid-template-columns:1fr; }
       .weekly-bars { gap:5px; }
+      .mobile-nav { left: 6px; right: 6px; bottom: 6px; }
+      .mobile-nav button { font-size: 9px; }
+      .toast { left: 14px; right: 14px; bottom: 92px; }
     }
-
   </style>
 </head>
 <body>
@@ -839,6 +779,7 @@
             </div>
             <p class="daily-meaning" id="dailyMeaning">Dealing with problems in a practical way rather than relying only on theory.</p>
             <p class="daily-example" id="dailyExample">“We need a pragmatic plan that the team can deliver within this quarter.”</p>
+            <p class="daily-tip" id="dailyTip"></p>
             <div class="button-row">
               <button class="btn btn-light" id="speakDailyBtn">🔊 Hear it</button>
               <button class="btn btn-outline" id="saveDailyBtn">＋ Save word</button>
@@ -856,7 +797,7 @@
                 <div class="stat"><strong id="statMastered">0</strong><span>Mastered</span></div>
                 <div class="stat"><strong id="statToday">0</strong><span>Added today</span></div>
               </div>
-              <p class="small muted" style="margin:16px 0 7px">Daily target: <span id="targetText">0/3</span></p>
+              <p class="small muted" style="margin:16px 0 7px">Daily target: <span id="targetText">0/13</span></p>
               <div class="progress-track"><div class="progress-fill" id="dailyProgress"></div></div>
             </article>
           </aside>
@@ -928,7 +869,7 @@
               </div>
               <div class="field">
                 <label for="levelInput">Level</label>
-              <select id="levelInput"><option>Advanced</option><option>Intermediate</option><option>Professional</option><option>Everyday</option></select>
+                <select id="levelInput"><option>Advanced</option><option>Intermediate</option><option>Professional</option><option>Everyday</option></select>
               </div>
               <div class="field">
                 <label for="categoryInput">Professional category</label>
@@ -979,7 +920,7 @@
             <hr class="divider" />
             <h3>Office English prompt</h3>
             <p class="card-sub">Try converting this plain sentence into more precise professional English:</p>
-            <div class="practice-prompt" id="officePrompt">“We need to look at this problem carefully before deciding.”</div>
+            <div class="practice-prompt" id="officePrompt">“How should I explain a delay without sounding defensive?”</div>
             <button class="btn btn-soft" id="newOfficePromptBtn">Show another prompt</button>
           </article>
         </div>
@@ -993,15 +934,18 @@
             <input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.pdf,.docx,image/*" />
             <div class="drop-icon">📄</div>
             <strong>Choose a file or drop it here</strong>
-            <p class="file-note">PDF, DOCX, image, text, Markdown, CSV and JSON are supported.</p><p class="upload-privacy">Documents use local extraction. Handwriting OCR is optional and sends the selected image to OCR.space when you choose the cloud button.</p>
+            <p class="file-note">PDF, DOCX, image, text, Markdown, CSV and JSON are supported.</p><p class="upload-privacy">Documents use local extraction. Handwriting OCR automatically falls back from OCR.space Engine 3 to Engine 2 and offline OCR if rate-limited.</p>
           </label>
-          <div class="button-row" style="justify-content:center"><button class="btn btn-soft" id="cloudOcrBtn" type="button">Use cloud handwriting OCR</button></div>
-          <p class="small muted" style="text-align:center">Sends the selected image to OCR.space Engine 3 for handwriting recognition.</p>
+          <div class="button-row" style="justify-content:center">
+            <button class="btn btn-soft" id="cloudOcrBtn" type="button">Use cloud handwriting OCR</button>
+            <button class="btn btn-soft" id="localOcrBtn" type="button">Use offline image OCR</button>
+          </div>
+          <p class="small muted" style="text-align:center">Tries OCR.space Engine 3 first, then Engine 2, and falls back to offline Tesseract if needed.</p>
           <div class="status" id="fileStatus"></div>
 
           <div class="extract-result" id="extractResult">
             <div class="toolbar">
-              <div><h3 style="margin:0">Vocabulary from your material</h3><p class="small muted" style="margin:4px 0 0">Review Simple, Medium, Strategic and Power Expression suggestions, then select what you want to learn.</p></div>
+              <div><h3 style="margin:0">Vocabulary from your material</h3><p class="small muted" style="margin:4px 0 0">Review Simple, Medium, Strategic and Power Expression suggestions with meanings, then select what you want to learn.</p></div>
               <div class="button-row" style="margin:0"><button class="btn btn-small btn-soft" id="selectAllBtn">Select all</button><button class="btn btn-small btn-primary" id="addSelectedBtn">Add selected</button></div>
             </div>
             <div class="word-chips" id="wordChips"></div>
@@ -1226,13 +1170,17 @@
     const MAX_PROFILES = 10;
     const MAX_WORDS_PER_PROFILE = 5000;
     const MAX_TEXT_LENGTH = 2000000;
+
     const libraryScripts = {
-      pdf: { global:"pdfjsLib", src:"vendor/pdf.min.js" },
-      docx: { global:"mammoth", src:"vendor/mammoth.browser.min.js" },
-      image: { global:"Tesseract", src:"vendor/tesseract.min.js" },
-      supabase: { global:"supabase", src:"vendor/supabase.min.js" }
+      pdf: { global: "pdfjsLib", src: "vendor/pdf.min.js" },
+      docx: { global: "mammoth", src: "vendor/mammoth.browser.min.js" },
+      image: { global: "Tesseract", src: "vendor/tesseract.min.js" },
+      supabase: { global: "supabase", src: "vendor/supabase.min.js" }
     };
-    let cloudClient=null, cloudUser=null, cloudSyncTimer=null, cloudApplying=false, cloudAuthReady=false;
+
+    let cloudClient = null, cloudUser = null, cloudSyncTimer = null, cloudApplying = false, cloudAuthReady = false;
+    let ocrBusy = false;
+
     const titleMap = {
       dashboard: ["Your English today", "Build better English every day with a clear, personalised plan."],
       add: ["Add a new word", "Capture vocabulary, context and personal learning notes."],
@@ -1352,19 +1300,9 @@
     function escapeHtml(value) { return String(value ?? "").replace(/[&<>'"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#39;",'"':"&quot;"}[c])); }
     function safeId(value, prefix = "id") { const cleaned=String(value||"").replace(/[^a-zA-Z0-9_-]/g,"").slice(0,80); return cleaned || uid(prefix); }
     function cleanText(value, max = 5000) { return String(value ?? "").replace(/\0/g, "").trim().slice(0,max); }
-    document.addEventListener("change",e=>{if(e.target?.id==="fileInput"&&e.target.files?.[0]?.size>MAX_IMAGE_BYTES){const status=document.getElementById("fileStatus");status.textContent="This file is too large. The limit is 10 MB.";status.className="status error";e.target.value="";}},true);
-    async function runCloudOcr(){const file=document.getElementById("fileInput")?.files?.[0],status=document.getElementById("fileStatus");if(!file||!file.type.startsWith("image/")){status.textContent="Choose a handwriting image first.";status.className="status error";return;}try{const text=await cloudOcrImage(file,status);if(!text)throw new Error("No handwriting text was detected. Try a closer, brighter image.");extractedCandidates=extractAdvancedWords(text);renderExtracted();await enrichExtractedCandidates(status);renderExtracted();status.textContent=`Found and organised ${extractedCandidates.length} useful items from ${file.name}.`;status.className="status success";}catch(error){console.error(error);status.textContent=error.message||"Cloud handwriting OCR failed.";status.className="status error";}}
-    async function handleExtractFile(file){if(!file)return;if(file.name.toLowerCase().endsWith(".json")){try{const parsed=JSON.parse(await file.text());if(parsed&&parsed.profiles&&parsed.activeProfileId){await importBackup(file);document.getElementById("fileStatus").textContent="Backup imported. Upload a document or image to extract vocabulary.";document.getElementById("fileStatus").className="status success";return;}}catch{}}if(file.type.startsWith("image/")){const input=document.getElementById("fileInput");if(input&&input.files.length===0){const dt=new DataTransfer();dt.items.add(file);input.files=dt.files;}await runCloudOcr();return;}processFile(file);}
-    async function cloudOcrImage(file,status){const key=String((window.ARTICULATE_CONFIG||{}).ocrSpaceApiKey||"").trim();if(!key)throw new Error("Cloud handwriting OCR is not configured.");const bitmap=await createImageBitmap(file);const scale=Math.min(1,1600/bitmap.width);const canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));canvas.getContext("2d").drawImage(bitmap,0,0,canvas.width,canvas.height);const blob=await new Promise((resolve,reject)=>canvas.toBlob(x=>x?resolve(x):reject(new Error("The image could not be prepared.")),"image/jpeg",.78));const form=new FormData();form.append("file",blob,"handwriting.jpg");form.append("language","auto");form.append("OCREngine","3");form.append("detectOrientation","true");form.append("scale","true");status.textContent="Recognising handwriting with OCR.space Engine 3…";const response=await fetch("https://api.ocr.space/parse/image",{method:"POST",headers:{apikey:key},body:form});if(!response.ok)throw new Error(`Cloud OCR returned HTTP ${response.status}.`);const data=await response.json();if(data.IsErroredOnProcessing||data.OCRExitCode!==1)throw new Error(data.ErrorMessage||data.ErrorDetails||"Cloud handwriting OCR could not read this image.");return(data.ParsedResults||[]).map(x=>x.ParsedText||"").join("\n").trim();}
-    function validDate(value) { const text=String(value||""); return /^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(text) ? text : ""; }
-    function loadLibrary(kind) {
-      const item=libraryScripts[kind]; if(!item)return Promise.reject(new Error("Unsupported library."));
-      if(window[item.global])return Promise.resolve(window[item.global]);
-      if(item.promise)return item.promise;
-      item.promise=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src=item.src;script.async=true;script.referrerPolicy="no-referrer";script.onload=()=>resolve(window[item.global]);script.onerror=()=>{item.promise=null;reject(new Error("The document reader could not load. Check your connection."));};document.head.appendChild(script);});
-      return item.promise;
-    }
     function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
+    function validDate(value) { const text=String(value||""); return /^\d{4}-\d{2}-\d{2}(?:T.*)?$/.test(text) ? text : ""; }
+
     function toast(message) {
       const el = document.getElementById("toast");
       if (!el) return;
@@ -1374,6 +1312,192 @@
       toast.timer = setTimeout(() => el.classList.remove("show"), 2800);
     }
 
+    function loadLibrary(kind) {
+      const item=libraryScripts[kind]; if(!item)return Promise.reject(new Error("Unsupported library."));
+      if(window[item.global])return Promise.resolve(window[item.global]);
+      if(item.promise)return item.promise;
+      item.promise=new Promise((resolve,reject)=>{const script=document.createElement("script");script.src=item.src;script.async=true;script.referrerPolicy="no-referrer";script.onload=()=>resolve(window[item.global]);script.onerror=()=>{item.promise=null;reject(new Error("The document reader could not load. Check your connection."));};document.head.appendChild(script);});
+      return item.promise;
+    }
+
+    /* --- FIXED OCR & FILE EXTRACTION PIPELINE (HTTP 429 FALLBACK) --- */
+    document.addEventListener("change", e => {
+      if (e.target?.id === "fileInput" && e.target.files?.[0]) {
+        const f = e.target.files[0];
+        const limit = f.type.startsWith("image/") ? MAX_IMAGE_BYTES : MAX_FILE_BYTES;
+        if (f.size > limit) {
+          const status = document.getElementById("fileStatus");
+          status.textContent = `This file is too large. The limit is ${f.type.startsWith("image/") ? 10 : 20} MB.`;
+          status.className = "status error";
+          e.target.value = "";
+        }
+      }
+    }, true);
+
+    async function prepareImageBlob(file) {
+      const bitmap = await createImageBitmap(file);
+      const scale = Math.min(1, 1600 / bitmap.width);
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+      canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+      canvas.getContext("2d").drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+      return await new Promise((resolve, reject) =>
+        canvas.toBlob(x => (x ? resolve(x) : reject(new Error("The image could not be prepared."))), "image/jpeg", 0.78)
+      );
+    }
+
+    async function callOcrSpace(blob, apiKey, engine) {
+      const form = new FormData();
+      form.append("file", blob, "handwriting.jpg");
+      form.append("language", engine === "3" ? "auto" : "eng");
+      form.append("OCREngine", engine);
+      form.append("detectOrientation", "true");
+      form.append("scale", "true");
+
+      const response = await fetch("https://api.ocr.space/parse/image", {
+        method: "POST",
+        headers: { apikey: apiKey },
+        body: form
+      });
+
+      if (response.status === 429) {
+        const err = new Error("RATE_LIMIT_429");
+        err.status = 429;
+        throw err;
+      }
+      if (!response.ok) {
+        throw new Error(`Cloud OCR returned HTTP ${response.status}.`);
+      }
+
+      const data = await response.json();
+      if (data.IsErroredOnProcessing || data.OCRExitCode !== 1) {
+        const msg = Array.isArray(data.ErrorMessage) ? data.ErrorMessage.join(" ") : (data.ErrorMessage || data.ErrorDetails || "");
+        if (/429|rate limit|too many|quota/i.test(msg)) {
+          const err = new Error("RATE_LIMIT_429");
+          err.status = 429;
+          throw err;
+        }
+        throw new Error(msg || "Cloud handwriting OCR could not read this image.");
+      }
+
+      return (data.ParsedResults || []).map(x => x.ParsedText || "").join("\n").trim();
+    }
+
+    async function localImageOcr(file, status) {
+      await loadLibrary("image");
+      status.textContent = "Reading image offline with local OCR…";
+      const result = await Tesseract.recognize(file, "eng", {
+        workerPath: new URL("vendor/tesseract-worker.min.js", location.href).href,
+        corePath: new URL("vendor/tesseract-core-simd-lstm.js", location.href).href,
+        langPath: new URL("vendor", location.href).href,
+        workerBlobURL: false,
+        logger: m => {
+          if (m.status && typeof m.progress === "number") {
+            status.textContent = `${capitalise(m.status)} ${Math.round(m.progress * 100)}%`;
+          }
+        }
+      });
+      return (result.data.text || "").trim();
+    }
+
+    async function cloudOcrImage(file, status) {
+      const key = String((window.ARTICULATE_CONFIG || {}).ocrSpaceApiKey || "").trim();
+      if (!key) {
+        status.textContent = "No cloud OCR key set — using local offline OCR…";
+        return await localImageOcr(file, status);
+      }
+
+      const blob = await prepareImageBlob(file);
+
+      try {
+        status.textContent = "Recognising handwriting with OCR.space Engine 3…";
+        return await callOcrSpace(blob, key, "3");
+      } catch (err3) {
+        if (err3.status === 429) {
+          try {
+            status.textContent = "Engine 3 rate-limited — retrying with Engine 2…";
+            return await callOcrSpace(blob, key, "2");
+          } catch (_err2) {
+            status.textContent = "Cloud OCR rate limit reached — switching to offline OCR…";
+            return await localImageOcr(file, status);
+          }
+        }
+        throw err3;
+      }
+    }
+
+    async function finishExtractedText(text, fileName, status) {
+      if (!text) throw new Error("No readable text was detected. Try a clearer, brighter image.");
+      extractedCandidates = extractAdvancedWords(text);
+      renderExtracted();
+      await enrichExtractedCandidates(status);
+      renderExtracted();
+      status.textContent = `Found and organised ${extractedCandidates.length} useful items from ${fileName}.`;
+      status.className = "status success";
+    }
+
+    async function runCloudOcr(forceOffline = false) {
+      const file = document.getElementById("fileInput")?.files?.[0];
+      const status = document.getElementById("fileStatus");
+      if (!file || !file.type.startsWith("image/")) {
+        status.textContent = "Choose a handwriting image first.";
+        status.className = "status error";
+        return;
+      }
+      if (ocrBusy) return toast("OCR is already running, please wait…");
+
+      ocrBusy = true;
+      const cloudBtn = document.getElementById("cloudOcrBtn");
+      const localBtn = document.getElementById("localOcrBtn");
+      if (cloudBtn) cloudBtn.disabled = true;
+      if (localBtn) localBtn.disabled = true;
+      status.className = "status";
+      document.getElementById("extractResult").classList.remove("show");
+
+      try {
+        const text = forceOffline
+          ? await localImageOcr(file, status)
+          : await cloudOcrImage(file, status);
+        await finishExtractedText(text, file.name, status);
+      } catch (error) {
+        console.error(error);
+        status.textContent = error.message || "Cloud handwriting OCR failed.";
+        status.className = "status error";
+      } finally {
+        ocrBusy = false;
+        if (cloudBtn) cloudBtn.disabled = false;
+        if (localBtn) localBtn.disabled = false;
+      }
+    }
+
+    async function handleExtractFile(file) {
+      if (!file) return;
+      if (file.name.toLowerCase().endsWith(".json")) {
+        try {
+          const parsed = JSON.parse(await file.text());
+          if (parsed && parsed.profiles && parsed.activeProfileId) {
+            await importBackup(file);
+            const st = document.getElementById("fileStatus");
+            st.textContent = "Backup imported. Upload a document or image to extract vocabulary.";
+            st.className = "status success";
+            return;
+          }
+        } catch {}
+      }
+      if (file.type.startsWith("image/")) {
+        const input = document.getElementById("fileInput");
+        if (input && input.files.length === 0) {
+          const dt = new DataTransfer();
+          dt.items.add(file);
+          input.files = dt.files;
+        }
+        await runCloudOcr(false);
+        return;
+      }
+      processFile(file);
+    }
+
+    /* --- STATE, STORAGE & SUPABASE SYNC --- */
     function defaultProfile(name = "My Profile") {
       return { id: uid("p"), name, words: [], sentenceCount: 0, activityDates: [], dailyStats: {}, coachHistory: [], createdAt: new Date().toISOString() };
     }
@@ -1466,6 +1590,8 @@
     async function accountAction(mode){if(!cloudClient)return setCloudStatus("Cloud sync must be configured before you can create an account.","error");const email=document.getElementById("accountEmail").value.trim();const password=document.getElementById("accountPassword").value;if(!/^\S+@\S+\.\S+$/.test(email)||password.length<8)return setCloudStatus("Enter a valid email and a password of at least 8 characters.","error");setCloudStatus(mode==="signup"?"Creating account…":"Signing in…");const result=mode==="signup"?await cloudClient.auth.signUp({email,password}):await cloudClient.auth.signInWithPassword({email,password});if(result.error)return setCloudStatus(result.error.message,"error");setCloudStatus(mode==="signup"&&!result.data.session?"Check your email to confirm the account.":"Signed in successfully.","success");}
     async function resetPassword(){if(!cloudClient)return setCloudStatus("Cloud sync must be configured before password recovery is available.","error");const email=document.getElementById("accountEmail").value.trim();if(!/^\S+@\S+\.\S+$/.test(email))return setCloudStatus("Enter your account email first, then choose Forgot password.","error");setCloudStatus("Sending password-reset email…");const {error}=await cloudClient.auth.resetPasswordForEmail(email,{redirectTo:location.origin+location.pathname});if(error)return setCloudStatus(error.message,"error");setCloudStatus("Check your email for a secure password-reset link.","success");}
     async function deleteAllAppData(){const scope=cloudUser?"this device and your cloud account":"this device";if(!confirm(`First confirmation: permanently delete every profile, saved word and progress item from ${scope}?`))return toast("Data deletion cancelled.");if(prompt("Second confirmation: type DELETE ALL exactly to continue.")!=="DELETE ALL")return toast("Data deletion cancelled.");if(cloudClient&&cloudUser){setCloudStatus("Deleting cloud data…");const {error}=await cloudClient.from("user_app_state").delete().eq("user_id",cloudUser.id);if(error){setCloudStatus("Cloud deletion failed. No local data was deleted.","error");return toast("Cloud deletion failed; your data was left unchanged.");}}cloudApplying=true;try{localStorage.removeItem(STORAGE_KEY)}catch{}state=defaultState();activeProfileId=state.activeProfileId;localStorage.setItem(STORAGE_KEY,JSON.stringify(state));cloudApplying=false;renderAll();setCloudStatus(cloudUser?"All saved app data was deleted. Your account remains signed in.":"All local app data was deleted.","success");toast("All app data has been deleted.");}
+
+    /* --- CORE APP LOGIC --- */
     function profile() { return state.profiles[activeProfileId]; }
     function ensureDailyStats(date = localDateKey()) {
       const p = profile();
@@ -1542,7 +1668,7 @@
         const input = document.getElementById(`${key}TargetInput`); if (input) input.value = targets[map[key]];
       });
     }
-    function previewPreferences(){const chosen=themeSelect.value;const actual=chosen==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):chosen;document.body.dataset.theme=actual;document.body.dataset.fontSize=fontSizeSelect.value;}
+    function previewPreferences(){const chosen=document.getElementById("themeSelect").value;const actual=chosen==="system"?(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"):chosen;document.body.dataset.theme=actual;document.body.dataset.fontSize=document.getElementById("fontSizeSelect").value;}
     function showView(id) {
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
       document.querySelectorAll("[data-view]").forEach(b => { const selected=b.dataset.view===id; b.classList.toggle("active",selected); if(selected)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current"); });
@@ -1564,6 +1690,10 @@
       document.getElementById("dailyPhonetic").textContent = `${today.phonetic} · ${today.part}`;
       document.getElementById("dailyMeaning").textContent = today.meaning;
       document.getElementById("dailyExample").textContent = `“${today.example}”`;
+      const extra = languageExtras[today.word] || getInsights(today);
+      const phrase = extra.collocations?.[0] || today.word;
+      document.getElementById("dailyTip").textContent = `Key phrase: “${phrase}” · ${extra.distinction}`;
+
       const stats = ensureDailyStats();
       const mastered = p.words.filter(w => w.status === "mastered").length;
       document.getElementById("statWords").textContent = p.words.length;
@@ -1748,8 +1878,7 @@
     async function requestMicrophone() {
       if (!window.isSecureContext && location.hostname !== "localhost") throw new Error("secure");
       if (!navigator.mediaDevices?.getUserMedia) return null;
-      const stream = await navigator.mediaDevices.getUserMedia({audio:true});
-      return stream;
+      return await navigator.mediaDevices.getUserMedia({audio:true});
     }
     async function startRecognition(targetId, options = {}) {
       const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1828,7 +1957,7 @@
     }
     function improveSentence() {
       const input=document.getElementById("improveSentenceInput").value; if(!input.trim())return toast("Write or dictate a sentence first."); const clear=cleanSentence(input); const professional=transformSentence(input,false); const advanced=transformSentence(input,true);
-      const results=[{label:"Clear",text:clear},{label:"Professional",text:professional},{label:"Advanced",text:advanced}]; document.getElementById("improvementResults").innerHTML=results.map((r,i)=>`<div class="result-option"><header><strong>${r.label}</strong><button class="icon-button" data-speak-text="${escapeHtml(r.text)}" title="Hear in UK English">🔊</button></header><div>${escapeHtml(r.text)}</div></div>`).join("");
+      const results=[{label:"Clear",text:clear},{label:"Professional",text:professional},{label:"Advanced",text:advanced}]; document.getElementById("improvementResults").innerHTML=results.map(r=>`<div class="result-option"><header><strong>${r.label}</strong><button class="icon-button" data-speak-text="${escapeHtml(r.text)}" title="Hear in UK English">🔊</button></header><div>${escapeHtml(r.text)}</div></div>`).join("");
     }
 
     function newQuiz() {
@@ -1888,7 +2017,47 @@
     ];
     function sourceSentenceFor(text,term){const sentences=String(text).replace(/\s+/g," ").split(/(?<=[.!?])\s+/);return cleanText(sentences.find(s=>new RegExp(`\\b${term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}\\b`,"i").test(s))||"",300);}
     function extractionTier(word,bank,count){if(bank||word.length>=10)return "Strategic Words";if(word.length>=7||count>=3)return "Medium Words";return "Simple Words";}
-    async function processFile(file){if(!file)return;const status=document.getElementById("fileStatus");status.className="status";status.textContent=`Reading ${file.name}…`;document.getElementById("extractResult").classList.remove("show");try{const ext=file.name.split(".").pop().toLowerCase();const image=file.type.startsWith("image/");if(file.size>(image?MAX_IMAGE_BYTES:MAX_FILE_BYTES))throw new Error(`This file is too large. The limit is ${image?10:20} MB.`);let text="";if(["txt","md","csv","json"].includes(ext)||file.type.startsWith("text/")){text=await file.text();if(text.length>MAX_TEXT_LENGTH)throw new Error("This text file is too large to process safely.");}else if(ext==="pdf"||file.type==="application/pdf"){await loadLibrary("pdf");pdfjsLib.GlobalWorkerOptions.workerSrc=new URL("vendor/pdf.worker.min.js",location.href).href;const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;const pages=[];for(let i=1;i<=Math.min(pdf.numPages,40);i++){status.textContent=`Reading PDF page ${i} of ${Math.min(pdf.numPages,40)}…`;const page=await pdf.getPage(i);const content=await page.getTextContent();pages.push(content.items.map(x=>x.str).join(" "));}text=pages.join("\n");}else if(ext==="docx"){await loadLibrary("docx");text=(await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()})).value;}else if(image){await loadLibrary("image");status.textContent="Reading text from the image…";const result=await Tesseract.recognize(file,"eng",{workerPath:new URL("vendor/tesseract-worker.min.js",location.href).href,corePath:new URL("vendor/tesseract-core-simd-lstm.js",location.href).href,langPath:new URL("vendor",location.href).href,workerBlobURL:false,logger:m=>{if(m.status&&typeof m.progress==="number")status.textContent=`${capitalise(m.status)} ${Math.round(m.progress*100)}%`;}});text=result.data.text;}else throw new Error("This file type is not supported.");if(!text.trim())throw new Error("No readable text was found.");extractedCandidates=extractAdvancedWords(text);renderExtracted();await enrichExtractedCandidates(status);renderExtracted();status.textContent=`Found and organised ${extractedCandidates.length} useful items from ${file.name}.`;status.className="status success";}catch(error){console.error(error);status.textContent=error.message||"The file could not be processed.";status.className="status error";}}
+
+    async function processFile(file){
+      if(!file)return;
+      const status=document.getElementById("fileStatus");
+      status.className="status";
+      status.textContent=`Reading ${file.name}…`;
+      document.getElementById("extractResult").classList.remove("show");
+      try{
+        const ext=file.name.split(".").pop().toLowerCase();
+        const image=file.type.startsWith("image/");
+        if(file.size>(image?MAX_IMAGE_BYTES:MAX_FILE_BYTES))throw new Error(`This file is too large. The limit is ${image?10:20} MB.`);
+        let text="";
+        if(["txt","md","csv","json"].includes(ext)||file.type.startsWith("text/")){
+          text=await file.text();
+          if(text.length>MAX_TEXT_LENGTH)throw new Error("This text file is too large to process safely.");
+        }else if(ext==="pdf"||file.type==="application/pdf"){
+          await loadLibrary("pdf");
+          pdfjsLib.GlobalWorkerOptions.workerSrc=new URL("vendor/pdf.worker.min.js",location.href).href;
+          const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise;
+          const pages=[];
+          for(let i=1;i<=Math.min(pdf.numPages,40);i++){
+            status.textContent=`Reading PDF page ${i} of ${Math.min(pdf.numPages,40)}…`;
+            const page=await pdf.getPage(i);
+            const content=await page.getTextContent();
+            pages.push(content.items.map(x=>x.str).join(" "));
+          }
+          text=pages.join("\n");
+        }else if(ext==="docx"){
+          await loadLibrary("docx");
+          text=(await mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()})).value;
+        }else if(image){
+          text=await localImageOcr(file,status);
+        }else throw new Error("This file type is not supported.");
+        await finishExtractedText(text.trim(), file.name, status);
+      }catch(error){
+        console.error(error);
+        status.textContent=error.message||"The file could not be processed.";
+        status.className="status error";
+      }
+    }
+
     function extractAdvancedWords(text){const saved=new Set(profile().words.map(w=>normaliseWord(w.word)));const counts=new Map();const words=text.toLowerCase().match(/[a-z][a-z'-]{3,}/g)||[];for(let raw of words){raw=raw.replace(/^'+|'+$/g,"");if(stopWords.has(raw)||saved.has(raw)||raw.length<4||/^(version|activeprofile|profiles|settings|createdat|nextreviewat|favourite|reviewcount|dailytargets|phonetic|category|meaning|example|source|tags|notes|status|difficulty|intervaldays|mastered|sentencecount|activitydates|dailystats|coachhistory)$/.test(raw))continue;counts.set(raw,(counts.get(raw)||0)+1);}const results=[...counts.entries()].map(([word,count])=>{const bank=wordBank.find(w=>w.word===word);return{word,count,selected:Boolean(bank)||word.length>=9,tier:extractionTier(word,bank,count),sourceExample:sourceSentenceFor(text,word),bank};}).sort((a,b)=>((b.bank?50:0)+b.word.length+b.count)-((a.bank?50:0)+a.word.length+a.count)).slice(0,48);for(const phrase of powerExpressionBank){if(text.toLowerCase().includes(phrase.word)&&!saved.has(phrase.word))results.push({...phrase,count:1,selected:true,tier:"Power Expressions",sourceExample:sourceSentenceFor(text,phrase.word),bank:phrase});}return results;}
     async function enrichExtractedCandidates(status){const pending=extractedCandidates.filter(x=>x.tier!=="Power Expressions");for(let start=0;start<pending.length;start+=4){status.textContent=`Finding meanings and examples ${Math.min(start+4,pending.length)} of ${pending.length}…`;await Promise.all(pending.slice(start,start+4).map(async item=>{const lookup=item.bank||await dictionaryLookup(item.word,false);item.meaning=lookup?.meaning||"A reliable dictionary definition was not available; review this word in its document context.";item.example=lookup?.example||item.sourceExample||`The document uses “${item.word}” as part of its message.`;item.example2=lookup?.example2||(item.sourceExample&&item.sourceExample!==item.example?item.sourceExample:`Notice how “${item.word}” contributes to the meaning of the passage.`);item.part=lookup?.part;item.phonetic=lookup?.phonetic;}));}}
     function renderExtracted(){const result=document.getElementById("extractResult"),chips=document.getElementById("wordChips");result.classList.add("show");if(!extractedCandidates.length){chips.innerHTML=`<div class="empty">No suitable vocabulary was detected.</div>`;return;}const tiers=["Simple Words","Medium Words","Strategic Words","Power Expressions"];chips.innerHTML=tiers.map(tier=>{const items=extractedCandidates.map((item,i)=>({item,i})).filter(x=>x.item.tier===tier);if(!items.length)return"";return`<section class="extract-group"><div class="extract-group-head"><h4>${tier}</h4><span class="small muted">${items.length} suggestion${items.length===1?"":"s"}</span></div><div class="extract-group-list">${items.map(({item,i})=>`<button class="extract-word ${item.selected?"selected":""}" data-chip="${i}" type="button" aria-pressed="${item.selected}"><span class="extract-word-top"><strong>${escapeHtml(capitalise(item.word))}</strong><span class="extract-label">${escapeHtml(tier.replace(" Words",""))} · ×${item.count}</span></span><p>${escapeHtml(item.meaning||"Finding a reliable meaning…")}</p>${item.example?`<p class="extract-examples"><b>Everyday:</b> ${escapeHtml(item.example)}</p>`:""}${item.example2?`<p class="extract-examples"><b>In context:</b> ${escapeHtml(item.example2)}</p>`:""}</button>`).join("")}</div></section>`;}).join("");}
@@ -1919,7 +2088,17 @@
     speakPracticeWordBtn.addEventListener("click",()=>{const w=currentPracticeEntry();speak(w?.word,.76,[{element:practiceWord,text:w?.word}])});speakPracticeSentenceBtn.addEventListener("click",()=>{const s=practiceSentence.value.trim();if(!s)return toast("Write or dictate a sentence first.");speak(s,.86);});speakQuizWordBtn.addEventListener("click",()=>currentQuiz&&speak(currentQuiz.correct.word,.76,[{element:quizWord,text:currentQuiz.correct.word}]));newOfficePromptBtn.addEventListener("click",()=>officePrompt.textContent=`“${officePrompts[Math.floor(Math.random()*officePrompts.length)]}”`);
     checkSentenceBtn.addEventListener("click",checkSentence);nextPracticeBtn.addEventListener("click",()=>{currentPracticeId=null;practiceIndex=(practiceIndex+1)%Math.max(1,getPracticePool().length);practiceSentence.value="";sentenceFeedback.classList.remove("show");refreshPractice();});improveSentenceBtn.addEventListener("click",improveSentence);nextQuizBtn.addEventListener("click",newQuiz);quizMode.addEventListener("change",newQuiz);
     librarySearch.addEventListener("input",renderLibrary);levelFilter.addEventListener("change",renderLibrary);masteryFilter.addEventListener("change",renderLibrary);categoryFilter.addEventListener("change",renderLibrary);favouriteFilter.addEventListener("change",renderLibrary);
-    const fileInput=document.getElementById("fileInput"),dropZone=document.getElementById("dropZone");fileInput.addEventListener("change",()=>handleExtractFile(fileInput.files[0]));document.getElementById("cloudOcrBtn")?.addEventListener("click",runCloudOcr);["dragenter","dragover"].forEach(t=>dropZone.addEventListener(t,e=>{e.preventDefault();dropZone.classList.add("dragover")}));["dragleave","drop"].forEach(t=>dropZone.addEventListener(t,e=>{e.preventDefault();dropZone.classList.remove("dragover")}));dropZone.addEventListener("drop",e=>handleExtractFile(e.dataTransfer.files[0]));selectAllBtn.addEventListener("click",()=>{extractedCandidates.forEach(x=>x.selected=true);renderExtracted()});addSelectedBtn.addEventListener("click",addSelectedExtracted);
+
+    const fileInput=document.getElementById("fileInput"),dropZone=document.getElementById("dropZone");
+    fileInput.addEventListener("change",()=>handleExtractFile(fileInput.files[0]));
+    document.getElementById("cloudOcrBtn")?.addEventListener("click",()=>runCloudOcr(false));
+    document.getElementById("localOcrBtn")?.addEventListener("click",()=>runCloudOcr(true));
+    ["dragenter","dragover"].forEach(t=>dropZone.addEventListener(t,e=>{e.preventDefault();dropZone.classList.add("dragover")}));
+    ["dragleave","drop"].forEach(t=>dropZone.addEventListener(t,e=>{e.preventDefault();dropZone.classList.remove("dragover")}));
+    dropZone.addEventListener("drop",e=>handleExtractFile(e.dataTransfer.files[0]));
+    selectAllBtn.addEventListener("click",()=>{extractedCandidates.forEach(x=>x.selected=true);renderExtracted()});
+    addSelectedBtn.addEventListener("click",addSelectedExtracted);
+
     createProfileBtn.addEventListener("click",()=>{const name=cleanText(newProfileName.value,80);if(!name)return toast("Enter a profile name.");if(Object.keys(state.profiles).length>=MAX_PROFILES)return toast(`You can create up to ${MAX_PROFILES} local profiles.`);const p=defaultProfile(name);state.profiles[p.id]=p;activeProfileId=p.id;state.activeProfileId=p.id;newProfileName.value="";saveState();renderAll();toast(`Created ${name}.`)});
     exportBtn.addEventListener("click",exportBackup);importInput.addEventListener("change",async e=>{await importBackup(e.target.files[0]);e.target.value="";});clearAllBtn.addEventListener("click",deleteAllAppData);
     exportCsvBtn.addEventListener("click",exportCsv);importCsvInput.addEventListener("change",async e=>{await importCsv(e.target.files[0]);e.target.value="";});weeklyReportBtn.addEventListener("click",weeklyReport);themeSelect.addEventListener("change",previewPreferences);fontSizeSelect.addEventListener("change",previewPreferences);savePreferencesBtn.addEventListener("click",()=>{state.settings.theme=themeSelect.value;state.settings.fontSize=fontSizeSelect.value;state.settings.dailyTargets={newWords:clamp(Number(newTargetInput.value)||5,1,20),reviews:clamp(Number(reviewTargetInput.value)||5,1,30),sentences:clamp(Number(sentenceTargetInput.value)||2,1,10),pronunciation:clamp(Number(pronunciationTargetInput.value)||1,1,10)};saveState();renderAll();toast("Preferences saved.")});
@@ -1933,7 +2112,6 @@
     renderAll();
     initCloud();
     if("serviceWorker" in navigator&&location.protocol.startsWith("http"))window.addEventListener("load",()=>navigator.serviceWorker.register("service-worker.js").catch(error=>console.warn("Offline support could not start",error)));
-
   </script>
 </body>
 </html>
