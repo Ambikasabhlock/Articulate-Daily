@@ -784,6 +784,7 @@
               <button class="btn btn-light" id="speakDailyBtn">🔊 Hear it</button>
               <button class="btn btn-outline" id="saveDailyBtn">＋ Save word</button>
               <button class="btn btn-outline" id="practiceDailyBtn">✎ Use in a sentence</button>
+              <button class="btn btn-outline" id="nextDailyBtn">Next word ➔</button>
             </div>
           </article>
 
@@ -1284,7 +1285,7 @@
     let mediaStream = null;
     let audioChunks = [];
     let recordedAudioUrl = "";
-    let lastCoachSpeech = "";
+    let lastCoachSpeech = "0";
 
     function uid(prefix = "id") { return `${prefix}_${Date.now()}_${Math.random().toString(16).slice(2)}`; }
     function localDateKey(date = new Date()) {
@@ -1613,7 +1614,7 @@
       return streak;
     }
     function dateHash() { const d = new Date(); return Number(`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`); }
-    function dailyEntry() { return wordBank[dateHash() % wordBank.length]; }
+    function dailyEntry() {   const savedSet = new Set(profile().words.map(w => normaliseWord(w.word)));   const start = (dateHash() + dailyOffset) % wordBank.length;   for (let i = 0; i < wordBank.length; i++) {     const candidate = wordBank[(start + i) % wordBank.length];     if (!savedSet.has(normaliseWord(candidate.word))) return candidate;   }   return wordBank[start]; } { return wordBank[dateHash() % wordBank.length]; }
     function phoneticFor(entry) {
       if (!entry) return "";
       if (entry.phonetic) return entry.phonetic;
